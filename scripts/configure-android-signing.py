@@ -8,7 +8,7 @@ if not gradle.exists():
     raise SystemExit("Expected generated Gradle file android/app/build.gradle was not found.")
 
 source = gradle.read_text()
-if "signingConfigs {" in source and "signingConfig signingConfigs.release" in source:
+if "signingConfig signingConfigs.release" in source:
     print("Release signing is already configured.")
     raise SystemExit(0)
 
@@ -23,14 +23,15 @@ signing = """
     }
 
 """
-if not re.search(r"\bbuildTypes\s*\{", source):
+build_types = re.search(r"\bbuildTypes\s*\{", source)
+if not build_types:
     raise SystemExit("Could not find the Android buildTypes block; refusing to modify the generated Gradle file.")
-source = re.sub(r"(\bbuildTypes\s*\{)", signing + r"\1", source, count=1)
-release_pattern = re.compile(r"(\brelease\s*\{)")
-match = release_pattern.search(source)
-if not match:
+source = source[:build_types.start()] + signing + source[build_types.start():]
+
+release = re.search(r"\bbuildTypes\s*\{\s*release\s*\{", source)
+if not release:
     raise SystemExit("Could not find the release build type; refusing to produce an unsigned release APK.")
-insert_at = match.end()
+insert_at = release.end()
 source = source[:insert_at] + "\n            signingConfig signingConfigs.release" + source[insert_at:]
 gradle.write_text(source)
 print("Configured the release build to use the persistent GitHub Actions keystore.")
