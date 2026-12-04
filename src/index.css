@@ -353,3 +353,5 @@ footer,
 .header .my-church-toggle:hover{background:#f4c637}
 .header .nav{left:auto!important;right:3.6%!important;top:100%!important}
 @media(max-width:650px){.header{padding:0 14px!important;gap:10px!important}.header .my-church-toggle{min-width:112px;min-height:42px;padding:0 14px;font-size:14px}.header .nav{right:10px!important;left:auto!important;width:min(340px,calc(100vw - 20px))!important}}
+
+/* My Church top-right navigation control is shared by web and Android builds. */
