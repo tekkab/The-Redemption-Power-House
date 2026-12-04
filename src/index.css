@@ -246,3 +246,20 @@ footer,
 /* Improve contrast for the Church Activities heading on its navy section */
 #activities .section-heading h2,
 #activities .section-heading h2 em{color:#ffffff!important}
+
+/* Logged-out members see only the sign-in screen and church contact details. */
+.login-gate{min-height:calc(100vh - 230px);display:grid;place-items:center;padding:48px 20px;background:linear-gradient(135deg,#0b1d49,#173b83)}
+.login-gate-card{width:min(100%,440px);background:#fffdf8;padding:38px;box-shadow:0 20px 80px #07163855;text-align:left}
+.login-gate-logo{display:block;width:auto;height:76px;max-width:180px;object-fit:contain;margin:0 auto 22px}
+.login-gate-card>.brand-mark{margin:0 auto 22px}
+.login-gate-card>.eyebrow{display:flex;justify-content:center}
+.login-gate-card h1{text-align:center;font-size:30px;color:#142b60;margin:12px 0}
+.login-gate-card h1 em{font-family:'Playfair Display',serif;color:#bd2e39}
+.login-gate-card>p{text-align:center;font-size:12px;line-height:1.7;color:#788092}
+.login-gate-card form{display:flex;flex-direction:column;gap:10px;margin:22px 0 10px}
+.login-gate-card label{font-size:11px;font-weight:700;color:#182f65}
+.login-gate-card input{padding:13px;border:1px solid #dcd9d1;font:13px 'DM Sans';outline-color:#d9ae48}
+.login-gate-card .forgot-password-button{display:block;margin:12px auto 18px;border:0;background:none;color:#183064;font:700 11px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline}
+.login-gate-card>small{display:block;text-align:center;font-size:10px;color:#9297a2}
+.public-contact-only .contact-section{padding-top:42px;padding-bottom:42px}
+@media(max-width:650px){.login-gate{min-height:calc(100vh - 200px);padding:28px 14px}.login-gate-card{padding:28px 22px}}
