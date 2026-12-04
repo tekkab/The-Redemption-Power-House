@@ -320,3 +320,11 @@ footer,
 .update-available-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e1ad01;margin-left:2px;box-shadow:0 0 0 3px rgba(225,173,1,.18)}
 .app-update-status{display:block;color:#7a849a;font-size:10px;line-height:1.45;max-width:210px;padding:0 2px}
 @media(max-width:650px){.app-update-status{font-size:11px;max-width:none;padding:2px 10px 8px}.app-update-link{font-size:15px!important}}
+
+
+/* Community features: prayer requests, devotionals and upcoming calendar */
+.prayer-request-form{margin-top:24px;padding-top:22px;border-top:1px solid #e6e9ef}
+.devotional-card h3,.calendar-event h3{color:#142b60;font-size:24px;margin:12px 0}
+.devotional-scripture{display:block;color:#a52d39;margin:8px 0 12px;font-size:14px}
+.devotional-card p,.calendar-event p{white-space:pre-wrap;line-height:1.75}
+.calendar-event .event-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#142b60;font-weight:600}
