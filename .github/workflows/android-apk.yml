@@ -6,7 +6,7 @@ on:
   # Builds a test APK after each main-branch update.
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android-apk:
@@ -43,6 +43,8 @@ jobs:
       - name: Build web application
         run: npm run build
         env:
+          VITE_APP_BUILD_NUMBER: ${{ github.run_number }}
+        env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Add Android platform
@@ -59,10 +61,19 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Prepare APK download
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk TRPH-Android.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: TRPH-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: TRPH-Android.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish latest APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}
+          name: TRPH Android App Build ${{ github.run_number }}
+          make_latest: true
+          files: TRPH-Android.apk
