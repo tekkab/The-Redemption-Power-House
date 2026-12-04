@@ -300,3 +300,15 @@ footer,
   line-height: 1.9 !important;
   font-weight: 400 !important;
 }
+
+
+/* Always-available refresh control for the installed Android app */
+.app-refresh-button{
+  position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:9999;display:flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:11px 15px;background:#e1ad01;color:#031273;
+  box-shadow:0 5px 18px rgba(0,0,0,.28);font:600 14px 'Oswald',Arial,sans-serif;
+  cursor:pointer;
+}
+.app-refresh-button:active{transform:scale(.96)}
