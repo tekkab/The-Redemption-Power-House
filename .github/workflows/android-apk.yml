@@ -55,13 +55,47 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - name: Sync Capacitor
         run: npx cap sync android
-      - name: Build installable debug APK
+      - name: Configure persistent Android release signing
+        id: android-signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEYSTORE_PASSWORD" && -n "$ANDROID_KEY_ALIAS" && -n "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/release-keystore.jks
+            echo "ANDROID_KEYSTORE_PATH=$GITHUB_WORKSPACE/android/release-keystore.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+            python scripts/configure-android-signing.py
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Persistent release signing is configured."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Persistent signing secrets are not all configured. Building a temporary debug APK; it will not support seamless in-place updates."
+          fi
+      - name: Build signed release APK
+        if: steps.android-signing.outputs.enabled == 'true'
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
+      - name: Build temporary debug APK
+        if: steps.android-signing.outputs.enabled != 'true'
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
       - name: Prepare APK download
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk TRPH-Android.apk
+        run: |
+          if [[ "${{ steps.android-signing.outputs.enabled }}" == "true" ]]; then
+            cp android/app/build/outputs/apk/release/app-release.apk TRPH-Android.apk
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk TRPH-Android.apk
+          fi
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
