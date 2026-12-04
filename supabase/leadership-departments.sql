@@ -65,7 +65,11 @@ returns boolean language sql stable security definer
 set search_path=public
 as $$
   select exists(select 1 from public.leadership
-    where auth_user_id=auth.uid() and department_id=target_department_id);
+    where auth_user_id=auth.uid()
+      and (
+        department_id=target_department_id
+        or title in ('SENIOR PASTOR & FOUNDER','SENIOR PASTOR')
+      ));
 $$;
 
 create or replace function public.assign_leadership_by_email(target_email text,target_leadership_id uuid)
