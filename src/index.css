@@ -276,3 +276,27 @@ footer,
 .department-update b{display:block;color:#172b56}
 .department-update p{font-size:13px;line-height:1.6;color:#596579}
 .department-update img{width:100%;max-height:260px;object-fit:cover;margin-top:8px}
+
+
+/* Force readable white typography throughout the Weekly Message section */
+.message-section .message-copy,
+.message-section .message-copy h2,
+.message-section .message-copy h2 em,
+.message-section .message-copy .pastor-title,
+.message-section .message-copy > p,
+.message-section .message-copy .weekly-latest,
+.message-section .message-copy .weekly-latest b,
+.message-section .message-copy .weekly-latest p,
+.message-section .message-copy .weekly-article-text {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.message-section .message-copy .weekly-latest {
+  background: rgba(255,255,255,.12) !important;
+}
+.message-section .message-copy .weekly-article-text {
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  font-weight: 400 !important;
+}
