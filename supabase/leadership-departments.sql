@@ -100,6 +100,7 @@ grant execute on function public.is_department_leader(uuid) to authenticated;
 
 -- Department leaders can read published notices and manage only their own department's posts.
 drop policy if exists "Anyone can read published notices" on public.notices;
+drop policy if exists "Signed-in users can read published notices" on public.notices;
 create policy "Signed-in users can read published notices" on public.notices
 for select to authenticated using (published=true or public.is_admin() or (department_id is not null and public.is_department_leader(department_id)));
 
