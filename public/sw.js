@@ -5,8 +5,23 @@ const APP_ENTRY = new URL('./', APP_SCOPE).toString();
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([APP_ENTRY, new URL('manifest.webmanifest', APP_SCOPE).toString()]))
-      .catch(() => undefined)
+      .then(async (cache) => {
+        // Cache the app shell independently so a missing optional manifest
+        // cannot prevent the offline fallback from being installed.
+        try {
+          const response = await fetch(APP_ENTRY);
+          if (response.ok) await cache.put(APP_ENTRY, response);
+        } catch (_) {
+          // The app shell will be cached on the first successful visit.
+        }
+        try {
+          const manifestUrl = new URL('manifest.webmanifest', APP_SCOPE).toString();
+          const manifestResponse = await fetch(manifestUrl);
+          if (manifestResponse.ok) await cache.put(manifestUrl, manifestResponse);
+        } catch (_) {
+          // Manifest caching is optional; runtime caching can fill it later.
+        }
+      })
       .then(() => self.skipWaiting())
   );
 });
