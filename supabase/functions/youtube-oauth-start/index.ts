@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
   const { data: role, error: roleError } = await admin.from("admin_roles").select("user_id,role").eq("user_id", userData.user.id).maybeSingle();
   if (roleError) return json({ error: "Administrator role lookup failed.", database_code: roleError.code ?? "UNKNOWN", database_message: roleError.message ?? "No database error message was returned." }, 500);
-  if (!role || role.user_id !== userData.user.id || !["super_admin", "editor"].includes(role.role)) return json({ error: "The signed-in account does not have an approved administrator role in this Supabase project." }, 403);
+  if (!role || role.user_id !== userData.user.id || role.role !== "super_admin") return json({ error: "Only the Super Admin can connect or change the church YouTube account." }, 403);
 
   const stateBytes = crypto.getRandomValues(new Uint8Array(32));
   const state = [...stateBytes].map((b) => b.toString(16).padStart(2, "0")).join("");
