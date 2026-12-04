@@ -344,3 +344,12 @@ footer,
 .header .nav .app-update-link{display:flex}
 @media(max-width:850px){.header{height:76px;min-height:76px;padding:0 18px;flex-wrap:nowrap}.header .nav{top:100%}}
 @media(max-width:650px){.header{height:74px;min-height:74px;padding:0 14px;gap:14px}.header .church-logo,.header .brand-mark{width:48px;height:48px}.header .brand-copy b{font-size:18px}.header .brand-copy strong{font-size:10px;letter-spacing:.24em}.header .menu-toggle{display:grid;width:42px;height:42px;flex-basis:42px}.header .nav{top:100%;left:0;right:0;width:min(340px,calc(100vw - 16px));}}
+
+
+/* My Church header action: brand left, menu button right */
+.header{justify-content:space-between!important;gap:16px!important}
+.header .brand{order:0!important;margin-right:auto!important}
+.header .my-church-toggle{order:2;display:inline-flex;align-items:center;justify-content:center;min-width:132px;min-height:46px;padding:0 20px;border:1px solid #e1ad01;border-radius:3px;background:#e1ad01;color:#101d4b;font:700 15px 'Oswald',Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+.header .my-church-toggle:hover{background:#f4c637}
+.header .nav{left:auto!important;right:3.6%!important;top:100%!important}
+@media(max-width:650px){.header{padding:0 14px!important;gap:10px!important}.header .my-church-toggle{min-width:112px;min-height:42px;padding:0 14px;font-size:14px}.header .nav{right:10px!important;left:auto!important;width:min(340px,calc(100vw - 20px))!important}}
