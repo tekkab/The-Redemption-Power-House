@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Bell, CalendarDays, ChevronRight, Clock3, Facebook, Heart, Instagram, LogOut, Mail, MapPin, Menu, MessageCircle, Phone, PlayCircle, Radio, ShieldCheck, RefreshCw, X, Youtube, DownloadCloud } from 'lucide-react';
+import { Bell, CalendarDays, ChevronRight, Clock3, Facebook, Heart, Instagram, LogOut, Mail, MapPin, MessageCircle, Phone, PlayCircle, Radio, ShieldCheck, RefreshCw, X, Youtube, DownloadCloud } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 
