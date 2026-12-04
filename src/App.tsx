@@ -93,7 +93,7 @@ export default function App() {
           <div style={{fontFamily:"'Oswald',sans-serif",fontSize:'clamp(16px,2vw,21px)',fontWeight:500,letterSpacing:'.22em',color:'#ffffff',marginBottom:8}}>TRPH 2027 THEME</div>
           <div style={{fontFamily:"'Oswald',sans-serif",fontSize:'clamp(42px,8vw,88px)',fontWeight:700,lineHeight:1.02,letterSpacing:'.025em',color:'#e1ad01',textTransform:'uppercase'}}>The Year of Outpouring</div>
           <p style={{fontFamily:"'Oswald',sans-serif",fontSize:'clamp(16px,2.3vw,22px)',fontWeight:400,color:'#ffffff',margin:'18px 0 0'}}>“I will pour out my Spirit upon all flesh.”</p>
-          <div style={{fontFamily:"'Oswald',sans-serif',fontSize:15,fontWeight:600,letterSpacing:'.12em',color:'#e1ad01',marginTop:8}}>JOEL 2:28 (KJV)</div>
+          <div style={{fontFamily:"'Oswald',sans-serif",fontSize:15,fontWeight:600,letterSpacing:'.12em',color:'#e1ad01',marginTop:8}}>JOEL 2:28 (KJV)</div>
         </div>
       </section>
       <section className="quick-strip"><div><CalendarDays/><span><b>Sunday Main Service</b><small>10:00 AM – 1:00 PM</small></span></div><div><Radio/><span><b>Wednesday Bible Study</b><small>6:00 PM – 8:00 PM</small></span></div><div><Bell/><span><b>Friday Power Night</b><small>5:00 PM – 7:30 PM</small></span></div></section>
