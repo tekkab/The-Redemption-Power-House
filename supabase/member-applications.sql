@@ -53,3 +53,10 @@ create policy "Super Admins can review member applications"
 
 grant insert on public.member_applications to anon, authenticated;
 grant select, update on public.member_applications to authenticated;
+
+
+-- Invitation tracking for automatic account creation after approval.
+alter table public.member_applications
+  add column if not exists invitation_sent_at timestamptz,
+  add column if not exists invited_by uuid references auth.users(id),
+  add column if not exists invited_user_id uuid references auth.users(id);
