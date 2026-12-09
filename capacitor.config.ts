@@ -6,6 +6,13 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   bundledWebRuntime: false,
   backgroundColor: '#102b67',
+  server: {
+    // Load the live, HTTPS-hosted church app so website deployments update
+    // existing installations without requiring another APK download.
+    url: 'https://tekkab.github.io/The-Redemption-Power-House/',
+    cleartext: false,
+    allowNavigation: ['tekkab.github.io'],
+  },
   android: {
     allowMixedContent: false,
   },
