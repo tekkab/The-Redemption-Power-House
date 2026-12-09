@@ -35,7 +35,7 @@ with urllib.request.urlopen(image_request, timeout=30) as response:
 if source.width == 0 or source.height == 0:
     raise SystemExit("The saved church logo image is empty.")
 
-BLUE = (16, 43, 103, 255)
+BLUE = (255, 255, 255, 255)
 
 def fit_logo(size, padding=0.12):
     canvas = Image.new("RGBA", (size, size), BLUE)
@@ -90,7 +90,7 @@ if android_res.exists():
     values = android_res / "values"
     values.mkdir(parents=True, exist_ok=True)
     (values / "ic_launcher_background.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#102B67</color></resources>\n',
+        '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#FFFFFF</color></resources>\n',
         encoding="utf-8",
     )
 
