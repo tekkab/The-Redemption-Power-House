@@ -44,22 +44,51 @@ Deno.serve(async (req: Request) => {
   }
 
   let applicationId = "";
+  let applicantEmail = "";
   try {
     const body = await req.json();
     applicationId = String(body?.application_id || "");
+    applicantEmail = String(body?.email || "").trim();
   } catch {
-    return json({ success: false, error: "A valid application ID is required." }, 400);
+    return json({ success: false, error: "A valid application reference is required." }, 400);
   }
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(applicationId)) {
-    return json({ success: false, error: "A valid application ID is required." }, 400);
+  const validId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(applicationId);
+  if (!validId && !applicantEmail) {
+    return json({ success: false, error: "A valid application reference is required." }, 400);
   }
 
-  const { data: application, error: applicationError } = await adminClient
-    .from("member_applications")
-    .select("id,full_name,phone,email,address,status,invitation_sent_at")
-    .eq("id", applicationId)
-    .maybeSingle();
-  if (applicationError || !application) return json({ success: false, error: "Application not found." }, 404);
+  const applicationFields = "id,full_name,phone,email,address,status,invitation_sent_at";
+  let application: any = null;
+  let applicationError: any = null;
+  if (validId) {
+    const result = await adminClient
+      .from("member_applications")
+      .select(applicationFields)
+      .eq("id", applicationId)
+      .maybeSingle();
+    application = result.data;
+    applicationError = result.error;
+  }
+  // The email is supplied from the already-visible Super Admin application row.
+  // This fallback handles an ID mismatch without widening access: the caller was
+  // authenticated and verified as Super Admin above.
+  if (!application && !applicationError && applicantEmail) {
+    const result = await adminClient
+      .from("member_applications")
+      .select(applicationFields)
+      .eq("email", applicantEmail)
+      .maybeSingle();
+    application = result.data;
+    applicationError = result.error;
+  }
+  if (applicationError) {
+    console.error("Could not look up member application:", applicationError.message);
+    return json({ success: false, error: "Database lookup failed: " + applicationError.message }, 500);
+  }
+  if (!application) {
+    console.error("Member application not found for supplied reference:", { applicationId, applicantEmail });
+    return json({ success: false, error: "Application not found in this Supabase project. The website and invitation function may be connected to different projects, or the application reference does not match." }, 404);
+  }
   if (application.status !== "approved") return json({ success: false, error: "Approve this application before sending an invitation." }, 409);
   if (application.invitation_sent_at) return json({ success: false, error: "An invitation has already been sent for this application." }, 409);
 
