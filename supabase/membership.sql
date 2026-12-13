@@ -3,7 +3,7 @@
 -- First registered member receives TRPH/030, then TRPH/031, TRPH/032, etc.
 
 create sequence if not exists public.member_number_seq
-  start with 30 increment by 1 minvalue 30;
+  start with 15 increment by 1 minvalue 15;
 
 create table if not exists public.members (
   id uuid primary key references auth.users(id) on delete cascade,
