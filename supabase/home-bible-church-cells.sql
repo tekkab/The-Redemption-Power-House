@@ -95,4 +95,4 @@ $$;
 drop trigger if exists refresh_home_cell_allocations on public.home_cells;
 create trigger refresh_home_cell_allocations
 after insert or update of area_keywords on public.home_cells
-for each statement execute function public.refresh_home_cell_member_allocations();
+for each row execute function public.refresh_home_cell_member_allocations();
