@@ -76,3 +76,23 @@ for each row execute function public.assign_member_home_cell_by_location();
 grant select on public.home_cells to authenticated;
 grant insert, update, delete on public.home_cells to authenticated;
 grant select on public.members to authenticated;
+
+-- Re-evaluate existing members whenever a Home Cell's location keywords change.
+create or replace function public.refresh_home_cell_member_allocations()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.members
+  set address = address
+  where address is not null;
+  return new;
+end;
+$$;
+
+drop trigger if exists refresh_home_cell_allocations on public.home_cells;
+create trigger refresh_home_cell_allocations
+after insert or update of area_keywords on public.home_cells
+for each statement execute function public.refresh_home_cell_member_allocations();
